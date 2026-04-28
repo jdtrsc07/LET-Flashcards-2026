@@ -12,7 +12,8 @@ export default function CategoryScreen({ categories, allCards, onSelect }) {
           <Pressable style={styles.btn} onPress={() => onSelect(item)}>
             <Text style={styles.btnText}>{item}</Text>
             <Text style={styles.count}>
-              {allCards.filter(c => c.category === item).length} Cards
+              {/* {allCards.filter(c => c.category === item).length} Cards */}
+              {allCards.filter(c => c.category?.trim() === item?.trim()).length} Cards
             </Text>
           </Pressable>
         )}

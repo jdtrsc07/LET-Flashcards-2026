@@ -24,6 +24,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Papa from 'papaparse';
 import CategoryScreen from './src/components/CategoryScreen';
 import FlashcardScreen from './src/components/FlashcardScreen';
+import { StatusBar } from 'expo-status-bar';
 
 const URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS6TzKfnCDDVhClGf1kkZQOjcvMvl-vff-AQXjeOerByjLv7FVLdPc9bufBjB4HJBY434oXzou_tyap/pub?output=csv';
 
@@ -51,9 +52,9 @@ export default function App() {
   }, []);
 
   // 2. NOW WE CAN SAFELY CHECK THE VALUE
-  if (loading) { 
+  if (loading) {
     return (
-      <View style={{flex:1, justifyContent:'center'}}>
+      <View style={{ flex: 1, justifyContent: 'center' }}>
         <ActivityIndicator size="large" />
       </View>
     );
@@ -62,18 +63,19 @@ export default function App() {
   // 3. THE REST OF YOUR RENDER LOGIC
   return (
     <SafeAreaProvider>
+      <StatusBar style="light" />
       <View style={{ flex: 1 }}>
         {selectedCat ? (
-          <FlashcardScreen 
+          <FlashcardScreen
             category={selectedCat}
-            cards={allData.filter(c => c.category === selectedCat)} 
-            onBack={() => setSelectedCat(null)} 
+            cards={allData.filter(c => c.category === selectedCat)}
+            onBack={() => setSelectedCat(null)}
           />
         ) : (
-          <CategoryScreen 
-            categories={categories} 
+          <CategoryScreen
+            categories={categories}
             allCards={allData}
-            onSelect={(cat) => setSelectedCat(cat)} 
+            onSelect={(cat) => setSelectedCat(cat)}
           />
         )}
       </View>
