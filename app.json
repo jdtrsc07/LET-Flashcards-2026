@@ -6,7 +6,13 @@
     "orientation": "portrait",
     "icon": "./assets/let-flash-icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4c1bee73-6004-46f0-9262-fb7c7da79b3d"
+    },
     "splash": {
       "image": "./assets/let-flash-icon.png",
       "resizeMode": "contain",
@@ -17,14 +23,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/let-flash-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
       "package": "jdtrsc.LETflashcard"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/let-flash-icon.png"
     },
     "extra": {
       "eas": {
